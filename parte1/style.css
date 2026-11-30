@@ -409,3 +409,72 @@ button:focus-visible {
         transform: translateY(0);
     }
 }
+
+.pagina-sobre {
+    grid-template-rows: auto 1fr auto;
+}
+
+.pagina-sobre main {
+    width: 100%;
+    max-width: 864px;
+    margin-inline: auto;
+    padding: 24px clamp(12px, 4vw, 24px);
+    display: grid;
+    align-content: start;
+    gap: 24px;
+}
+
+.pagina-sobre a,
+footer a[href="sobre.html"] {
+    color: inherit;
+}
+
+.pagina-sobre table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--cor-branca);
+    font-size: clamp(0.875rem, 3vw, 1rem);
+}
+
+.pagina-sobre caption {
+    padding-bottom: 8px;
+    font-weight: 700;
+    text-align: left;
+}
+
+.pagina-sobre thead {
+    background-color: var(--cor-filtro-hover);
+}
+
+.pagina-sobre th,
+.pagina-sobre td {
+    padding: 8px clamp(4px, 1.5vw, 12px);
+    border-bottom: 1px solid var(--cor-borda);
+    text-align: left;
+}
+
+.pagina-sobre figure img {
+    height: auto;
+    border-radius: 8px;
+}
+
+.pagina-sobre figcaption {
+    margin-top: 8px;
+}
+
+.pagina-sobre details {
+    padding: 12px 16px;
+    background-color: var(--cor-branca);
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+}
+
+.pagina-sobre summary {
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.pagina-sobre ul {
+    margin-top: 8px;
+    padding-inline-start: 24px;
+}
