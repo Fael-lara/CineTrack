@@ -564,3 +564,64 @@ footer a[href="sobre.html"] {
     outline: 2px solid var(--cor-destaque);
     outline-offset: 2px;
 }
+
+@media print {
+    :root:has(#lista) {
+        color-scheme: light;
+        --cor-primaria: #fff;
+        --cor-branca: #fff;
+        --cor-fundo: #fff;
+        --cor-texto: #000;
+        --cor-texto-contraste: #000;
+        --cor-destaque: #000;
+        --cor-borda: #aaa;
+        --cor-badge-assistido: #fff;
+        --cor-badge-assistindo: #fff;
+        --cor-badge-quero: #fff;
+        --altura-header-item: auto;
+    }
+
+    body:has(#lista) {
+        display: block;
+        min-height: auto;
+    }
+
+    body:has(#lista) > header {
+        padding: 0 0 12pt;
+    }
+
+    body:has(#lista) :is(header input, .adicionar, .logo, .subtitulo, nav, footer, #modal),
+    #lista .acoes {
+        display: none;
+    }
+
+    #lista {
+        display: block;
+        padding: 0;
+    }
+
+    #lista .card {
+        display: flow-root;
+        break-inside: avoid;
+        margin-bottom: 8pt;
+        padding: 8pt;
+        box-shadow: none;
+        overflow-wrap: anywhere;
+    }
+
+    #lista .card img {
+        float: left;
+        width: 20mm;
+        margin-inline-end: 12pt;
+    }
+
+    #lista .card p {
+        margin-top: 2pt;
+    }
+
+    #lista .card .badge {
+        display: inline-block;
+        margin-top: 4pt;
+        border: 1px solid var(--cor-borda);
+    }
+}
