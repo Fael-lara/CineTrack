@@ -2,41 +2,55 @@
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Adicionar filme - CineTrack</title>
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
-    <a href="index.html"><-Voltar</a>
+<body class="pagina-adicionar">
+    <a href="index.html">← Voltar</a>
     <h1>Adicionar filme</h1>
     <form id="form-filme">
-        <label for="titulo">Titulo</label> <br>
-        <input id="titulo" type="text" name="titulo" required> <br>
-        
-        <label for="ano">Ano</label> <br>
-        <input id="ano" type="number"
-        min="1888" max="2030" name="ano" required> <br>
+        <div class="campo">
+            <label for="titulo">Título</label>
+            <input id="titulo" type="text" name="titulo" required>
+        </div>
 
-        <label for="genero">Gênero</label> <br>
-        <input id="genero" type="text" name="genero" required> <br>
+        <div class="campo">
+            <label for="ano">Ano</label>
+            <input id="ano" type="number" name="ano" min="1888" max="2030" required>
+        </div>
 
-        <label for="url">Url do pôster</label> <br>
-        <input id="url" type="url" name="url"> <br>
+        <div class="campo">
+            <label for="genero">Gênero</label>
+            <input id="genero" type="text" name="genero" required>
+        </div>
 
-        <label for="status">Status</label> <br>
-        <select id="status" name="status" required>
+        <div class="campo">
+            <label for="url">URL do pôster</label>
+            <input id="url" type="url" name="url">
+        </div>
+
+        <div class="campo">
+            <label for="status">Status</label>
+            <select id="status" name="status">
                 <option value="QueroAssistir">Quero Assistir</option>
                 <option value="Assistido">Assistido</option>
                 <option value="Assistindo">Assistindo</option>
-        </select> <br>
+            </select>
+        </div>
 
-        <label for="nota">Nota (1 a 5)</label> <br>
-        <input id="nota" type="number" min="1" max="5" name="nota"> <br>
+        <div class="campo">
+            <label for="nota">Nota (1 a 5)</label>
+            <input id="nota" type="number" name="nota" min="1" max="5">
+        </div>
 
-        <label for="comentario">Comentário</label> <br>
-        <textarea id="comentario" name="comentario"></textarea> <br>
+        <div class="campo">
+            <label for="comentario">Comentário</label>
+            <textarea id="comentario" name="comentario"></textarea>
+        </div>
 
         <button type="button">Cancelar</button>
-        <button type="submit">Adicionar</button>
+        <button type="submit">Salvar</button>
     </form>
 </body>
 </html>

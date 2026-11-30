@@ -478,3 +478,89 @@ footer a[href="sobre.html"] {
     margin-top: 8px;
     padding-inline-start: 24px;
 }
+
+.pagina-adicionar {
+    grid-template-rows: auto auto 1fr;
+    gap: 8px;
+    padding: 24px 16px;
+    color-scheme: light dark;
+}
+
+.pagina-adicionar > a,
+.pagina-adicionar > h1,
+.pagina-adicionar #form-filme {
+    width: 100%;
+    max-width: 480px;
+    margin-inline: auto;
+}
+
+.pagina-adicionar > a {
+    color: inherit;
+}
+
+.pagina-adicionar #form-filme {
+    align-self: start;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 8px;
+    padding: clamp(16px, 5vw, 24px);
+    background-color: var(--cor-branca);
+    border: 1px solid var(--cor-borda);
+    border-radius: 12px;
+    box-shadow: 0 1px 4px #0002;
+}
+
+.pagina-adicionar .campo {
+    display: flex;
+    flex: 0 0 100%;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.pagina-adicionar label {
+    font-weight: 700;
+}
+
+.pagina-adicionar :is(input, select, textarea) {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--cor-input-borda);
+    border-radius: 6px;
+    background-color: var(--cor-branca);
+    color: var(--cor-texto);
+    font: inherit;
+}
+
+.pagina-adicionar textarea {
+    resize: vertical;
+}
+
+.pagina-adicionar button {
+    padding: 8px 16px;
+    border: 1px solid var(--cor-borda);
+    border-radius: 6px;
+    background-color: var(--cor-branca);
+    color: var(--cor-texto);
+}
+
+.pagina-adicionar button[type="button"]:hover {
+    background-color: var(--cor-filtro-hover);
+}
+
+.pagina-adicionar button[type="submit"] {
+    border-color: var(--cor-primaria);
+    background-color: var(--cor-primaria);
+    color: var(--cor-texto-contraste);
+}
+
+.pagina-adicionar button[type="submit"]:hover {
+    filter: brightness(1.2);
+}
+
+.pagina-adicionar :focus-visible {
+    outline: 2px solid var(--cor-destaque);
+    outline-offset: 2px;
+}
