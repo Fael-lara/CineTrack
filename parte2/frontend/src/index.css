@@ -93,6 +93,11 @@ main {
     flex: 1;
 }
 
+.contador-resultados {
+    margin-inline: 24px;
+    font-size: 0.875rem;
+}
+
 footer {
     padding: 12px 24px;
 }

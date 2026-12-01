@@ -60,9 +60,18 @@ async function removerFilme(id) {
       <p className="erro">Erro: {erro}</p>
   );
   } else {
-    conteudo = <ListaFilmes filmes={visiveis}
-        aoEditar={setEditando}
-        aoRemover={removerFilme}/>;
+    conteudo = (
+      <>
+        <p className="contador-resultados" role="status">
+          Exibindo {visiveis.length} de {filmes.length} filmes
+        </p>
+        <ListaFilmes
+          filmes={visiveis}
+          aoEditar={setEditando}
+          aoRemover={removerFilme}
+        />
+      </>
+    );
   }
   return (
     <>
