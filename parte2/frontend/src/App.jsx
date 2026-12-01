@@ -4,12 +4,28 @@ import ListaFilmes from "./components/ListaFilmes.jsx"
 import { useEffect, useState } from "react";
 import ModalFilme from "./components/ModalFilme.jsx";
 import { atualizar, criar, listar, remover } from "./api.js";
+import { STATUS } from "./data/status.js";
 
+const CHAVE_FILTROS = "cinetrack:filtros";
+const FILTROS_PADRAO = { busca: "", status: "todos" };
+
+function carregarFiltros() {
+  try {
+    const { busca, status } = JSON.parse(localStorage.getItem(CHAVE_FILTROS)) ?? {};
+
+    return {
+      busca: typeof busca === "string" ? busca : FILTROS_PADRAO.busca,
+      status: STATUS.some((opcao) => opcao.valor === status) ? status : FILTROS_PADRAO.status,
+    };
+  } catch {
+    return FILTROS_PADRAO;
+  }
+}
 
 function App() {
   const [editando, setEditando] = useState(null);
-  const [status, setStatus] = useState("todos");
-  const [busca, setBusca] = useState("");
+  const [status, setStatus] = useState(() => carregarFiltros().status);
+  const [busca, setBusca] = useState(() => carregarFiltros().busca);
   const [filmes, setFilmes] = useState([])
   const [carregando, setCarregando] = useState(true)
   const [erro, setErro] = useState(null)
@@ -51,6 +67,14 @@ async function removerFilme(id) {
   useEffect(() => {
     document.title = `CineTrack (${filmes.length})`;
   }, [filmes.length]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(CHAVE_FILTROS, JSON.stringify({ busca, status }));
+    } catch {
+      // O navegador pode bloquear o acesso ao armazenamento.
+    }
+  }, [busca, status]);
 
   let conteudo;
   if (carregando) {
