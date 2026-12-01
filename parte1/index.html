@@ -23,11 +23,20 @@
             <span class="texto-desktop">+ Adicionar</span>
         </button>
     </header>
-    <nav aria-label="Filtros de status">
+    <nav aria-label="Filtros e ordenação">
         <button type="button" class="ativo" data-status="todos">Todos</button>
         <button type="button" data-status="assistido">Assistido</button>
         <button type="button" data-status="assistindo">Assistindo</button>
         <button type="button" data-status="quero">Quero assistir</button>
+        <div class="ordenacao">
+            <label for="ordenar">Ordenar por</label>
+            <select id="ordenar">
+                <option value="">Ordem original</option>
+                <option value="titulo">Título (A–Z)</option>
+                <option value="ano">Ano (mais recente)</option>
+                <option value="nota">Nota (maior primeiro)</option>
+            </select>
+        </div>
     </nav>
     <main>
         <section id="lista" aria-live="polite">

@@ -222,8 +222,16 @@ function validarFilme(filme) {
     return { valido: erros.length === 0, erros};
 }
 
+const ordenar = document.querySelector("#ordenar");
 let termoAtual = "";
 let statusAtual = "todos";
+let ordemAtual = ordenar.value;
+
+const comparadores = {
+    titulo: (filmeA, filmeB) => filmeA.titulo.localeCompare(filmeB.titulo, "pt-BR"),
+    ano: (filmeA, filmeB) => filmeB.ano - filmeA.ano,
+    nota: (filmeA, filmeB) => filmeB.nota - filmeA.nota,
+};
 
 function aplicarFiltros(lista, opcoes) {
     const termo = opcoes.termo.toLowerCase();
@@ -234,7 +242,11 @@ function aplicarFiltros(lista, opcoes) {
 
 function atualizar() {
     const visiveis = aplicarFiltros(filmes, { termo: termoAtual, status: statusAtual });
-    renderizarCards(visiveis)
+    const comparar = comparadores[ordemAtual];
+    if (comparar) {
+        visiveis.sort(comparar);
+    }
+    renderizarCards(visiveis);
 }
 
 function debounce(fn, ms = 300) {
@@ -253,6 +265,10 @@ const aoDigitar = (e) => {
 };
 
 busca.addEventListener("input", debounce(aoDigitar, 300));
+ordenar.addEventListener("change", () => {
+    ordemAtual = ordenar.value;
+    atualizar();
+});
 
 const salvar = () => localStorage.setItem(CHAVE, JSON.stringify(filmes));
 
@@ -263,7 +279,7 @@ function carregar() {
         : [...filmesIniciais];
 }
 
-renderizarCards(filmes);
+atualizar();
 
 
 const TOTAL = filmes.length;

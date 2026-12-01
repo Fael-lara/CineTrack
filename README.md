@@ -9,6 +9,7 @@ O projeto foi desenvolvido em etapas. A Parte 1 utiliza HTML, CSS e JavaScript p
 - Listagem de filmes em cards
 - Busca por título
 - Filtro por status
+- Ordenação por título, ano ou nota na Parte 1
 - Cadastro de filmes
 - Edição de filmes
 - Remoção de filmes
@@ -68,6 +69,20 @@ CineTrack/
 │
 └── README.md
 ```
+
+## Como rodar a Parte 1
+
+No VS Code com Live Server, abra `parte1/index.html` com a opção **Open with Live Server**. Com Python 3 instalado, você também pode servir o projeto pela raiz do repositório.
+
+```bash
+python -m http.server 8000 --bind 127.0.0.1
+```
+
+Abra o catálogo no navegador. [CineTrack Parte 1](http://127.0.0.1:8000/parte1/index.html)
+
+Use o botão **Adicionar** do catálogo para cadastrar um filme. A busca por título, o filtro por status e a ordenação podem ser usados juntos. As alterações são guardadas no navegador com `localStorage`.
+
+Os resultados dos testes estão no [roteiro de testes da Parte 1](docs/testes-parte1.md).
 
 ## Como rodar o backend
 

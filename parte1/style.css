@@ -203,6 +203,30 @@ nav button.ativo {
     border-color: var(--cor-destaque);
 }
 
+.ordenacao {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-inline-start: auto;
+}
+
+#ordenar {
+    max-width: 100%;
+    padding: 6px 10px;
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+    background-color: var(--cor-branca);
+    color: var(--cor-texto);
+    color-scheme: light dark;
+    font: inherit;
+}
+
+#ordenar:focus-visible {
+    outline: 2px solid var(--cor-destaque);
+    outline-offset: 2px;
+}
+
 img { max-width: 100%; display: block; }
 
 button { 
